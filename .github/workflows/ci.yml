@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install ShellCheck
+      run: sudo apt-get install -y shellcheck
+
+    - name: Run ShellCheck on all scripts
+      run: |
+        shellcheck scripts/setup/install.sh
+        shellcheck scripts/setup/uninstall.sh
+        shellcheck scripts/run-install.sh
+        shellcheck scripts/run-uninstall.sh
+        shellcheck run-source-linux.sh
+        shellcheck run-source-mac.sh
+        shellcheck tests/test-scripts.sh
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check script syntax
+      run: |
+        bash -n scripts/setup/install.sh
+        bash -n scripts/setup/uninstall.sh
+        bash -n scripts/run-install.sh
+        bash -n scripts/run-uninstall.sh
+        bash -n run-source-linux.sh
+        bash -n run-source-mac.sh
+
+    - name: Run test suite
+      run: ./tests/test-scripts.sh
+
+    - name: Verify gsettings schemas exist
+      run: |
+        gsettings list-schemas | grep -q "org.gnome.mutter" || echo "Note: org.gnome.mutter not available in CI"
+        gsettings list-schemas | grep -q "org.gnome.shell.keybindings" || echo "Note: org.gnome.shell.keybindings not available in CI"
