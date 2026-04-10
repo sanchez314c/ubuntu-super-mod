@@ -1,0 +1,13 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Shell scripts must have LF endings
+*.sh text eol=lf
+
+# Documentation
+*.md text diff=markdown
+
+# Config files
+*.json text
+*.yml text
+*.yaml text
