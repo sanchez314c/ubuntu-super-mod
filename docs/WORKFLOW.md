@@ -41,5 +41,5 @@ gsettings get org.gnome.shell.keybindings toggle-overview
 
 1. Update version in `VERSION_MAP.md`
 2. Update `CHANGELOG.md`
-3. Tag: `git tag v0.0.x`
+3. Tag: `git tag v1.x.x`
 4. Push: `git push origin main --tags`

@@ -10,7 +10,7 @@ The `overlay-key` setting belongs to `org.gnome.mutter`, not `org.gnome.shell`. 
 
 ## Backup Strategy
 
-The install script sources backup values. Using `gsettings get` captures the exact current value including any custom user modifications, not just defaults. The uninstall script can then restore the user's actual prior configuration, not just GNOME defaults.
+The install script captures current gsettings values with `gsettings get` before modification, storing them to a backup file. This captures exact current values including custom user modifications, not just defaults. The uninstall script currently restores GNOME defaults rather than reading from backup (the original `source` approach was removed as a security risk, since sourcing user-writable files enables arbitrary code execution).
 
 ## Changes Are Usually Immediate
 

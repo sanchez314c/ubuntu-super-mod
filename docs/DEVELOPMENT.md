@@ -65,7 +65,7 @@ gsettings get org.gnome.shell.keybindings toggle-overview
 
 ## Code Conventions
 
-- Use `set -e` at the top of all scripts
+- Use `set -eo pipefail` at the top of all scripts
 - Numbered step output (`[1/4] Doing something...`)
 - Always verify settings after applying them
 - Always backup before modifying

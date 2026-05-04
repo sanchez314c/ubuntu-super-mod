@@ -17,6 +17,4 @@ System-level installation via apt for easier distribution on Ubuntu/Debian syste
 
 ## Technical Debt
 
-- Add automated tests (bats framework)
-- Add ShellCheck validation to CI for all scripts
 - Consider removing macOS/Windows placeholder scripts (GNOME-only tool)
