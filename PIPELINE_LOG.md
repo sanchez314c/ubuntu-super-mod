@@ -1,6 +1,6 @@
 # REPO PIPELINE LOG — Ubuntu Super Key Mod
 **Started**: 2026-05-03 20:35
-**Target**: /home/user/RAID/Development/Projects/portfolio/00-QUEUE/ubuntu-super-mod
+**Target**: ubuntu-super-mod (repository checkout)
 **Detected Stack**: Bash / gsettings / GNOME Mutter (pure shell, no UI, no API)
 **Backup**: archive/20260503_*-before-repopipeline.zip
 

@@ -44,9 +44,11 @@ echo $XDG_CURRENT_DESKTOP
 
 ### Backup File Missing
 
-**Symptom:** Uninstall can't find backup
+**Symptom:** Uninstall can't find a usable backup
 
-**Solution:** Uninstall will use GNOME defaults:
+**What happens:** Your originals are unknown, so the script resets the affected keys to GNOME defaults only after explicit consent: answer the `y/N` prompt when run in a terminal, or re-run with `--defaults` (e.g. `./scripts/setup/uninstall.sh --defaults`). Without consent it exits and changes nothing.
+
+**Manual reset (bypasses the backup):** The commands below do NOT go through the uninstall script: nothing is recorded for a later script-based restore, their raw output is not something the script can parse, and the script never updates or removes the backup file. Use them only if you accept that:
 ```bash
 gsettings set org.gnome.mutter overlay-key 'Super_L'
 gsettings reset org.gnome.shell.keybindings toggle-overview
@@ -70,6 +72,8 @@ gsettings set org.gnome.shell.keybindings toggle-overview "['<Ctrl>Super_L']"
 ```
 
 ## Restoring Defaults
+
+**Warning:** these manual commands bypass the backup entirely: the uninstall script cannot parse their raw output, records nothing for a later restore, and leaves `~/.config/ubuntu-super-mod-backup.conf` untouched. If a backup exists, prefer `./scripts/setup/uninstall.sh`, which restores your actual recorded originals.
 
 To completely restore GNOME defaults:
 

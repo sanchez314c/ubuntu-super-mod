@@ -10,7 +10,7 @@ Ubuntu Super Key Mod is a pure bash project. There is no compilation, transpilat
 # Install (apply the mod)
 ./scripts/setup/install.sh
 
-# Uninstall (restore defaults)
+# Uninstall (restores your original settings)
 ./scripts/setup/uninstall.sh
 ```
 

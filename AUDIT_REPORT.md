@@ -2,7 +2,7 @@
 
 **Audit Date:** 2026-03-14
 **Auditor:** Master Control (Claude Code Opus 4.6)
-**Framework Location:** `/home/user/RAID/Development/Projects/portfolio/ubuntu-super-mod`
+**Framework Location:** repository checkout
 **Total Files Analyzed:** 50
 **Total Lines of Code:** 2,221 (all files), 187 (scripts only)
 
@@ -151,7 +151,7 @@ fi
 - **Recommended Fix:** Initialize git repository.
 
 ```bash
-cd /home/user/RAID/Development/Projects/portfolio/ubuntu-super-mod
+cd ubuntu-super-mod
 git init
 git add -A
 git commit -m "feat: initial commit - Ubuntu Super Key Mod v1.0.0"
@@ -285,8 +285,8 @@ fi
 
 #### L4: `archive/ARCHIVE-README.md` Contains Hardcoded Path
 - **File:** `archive/ARCHIVE-README.md`, line 14
-- **Code:** `cd /home/user/Desktop/Projects/__github-queue__/ubuntu-super-mod`
-- **Impact:** Hardcoded path to a specific user's local directory. This will not work for anyone else and the path appears to be from an older location (Desktop/Projects/__github-queue__/ vs the current RAID location).
+- **Code:** `cd /home/<user>/Desktop/Projects/__github-queue__/ubuntu-super-mod`
+- **Impact:** Hardcoded path to a specific user's local directory. This will not work for anyone else and the path appears to be from an older location (Desktop/Projects/__github-queue__/ vs the current checkout location).
 - **Recommended Fix:** Use relative paths.
 
 ```bash

@@ -16,4 +16,4 @@ Done. Super key alone no longer opens Activities. Use `Ctrl+Super` instead.
 ./scripts/setup/uninstall.sh
 ```
 
-Default GNOME behavior restored.
+Your original settings (recorded by the first install) are restored and verified. GNOME defaults are applied only for values the backup cannot confirm, and only after consent: a `y/N` prompt in a terminal, or pass `--defaults`.

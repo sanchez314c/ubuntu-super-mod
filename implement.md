@@ -4,6 +4,45 @@
 
 Ubuntu Super Key Mod is a bash utility that disables GNOME's Super key overlay and rebinds Activities to Ctrl+Super. Core functionality is complete and stable.
 
+## Implemented (2026-12-13): Faithful settings restore
+
+Discussion → decision → implementation:
+
+- **Problem**: uninstall.sh ignored the backup and hardcoded GNOME defaults,
+  and install.sh rewrote the backup on every run — so a reinstall permanently
+  destroyed the user's true originals, and uninstall could not restore them.
+- **Decision**:
+  - First backup wins: install.sh never overwrites an existing backup.
+  - Uninstall restores exactly the backed-up values (strict `key=value`
+    parsing; contents never sourced/evaled), verifies the setters applied,
+    and deletes the backup only after verified success.
+  - Legacy poisoned backups (values equal to the mod's own targets, written
+    by pre-fix reinstalls), partial backups, malformed/unreadable backups and
+    missing backups all gate on explicit consent: `--defaults` flag or a
+    y/N prompt on a terminal; non-interactive runs without consent refuse
+    with a non-zero exit. Prefs are never clobbered silently.
+  - Tests use an isolated GLib stack (`GSETTINGS_SCHEMA_DIR` temp schemas +
+    `GSETTINGS_BACKEND=keyfile` + temp `HOME`/`XDG_CONFIG_HOME`), so real
+    desktop settings are never touched; fault-injection gsettings shim covers
+    failure paths. Red tests written before the fix (11 failing), then
+    implemented to green (74/74).
+- **Verification**: `bash tests/test-scripts.sh` → 74 passed, 0 failed;
+  `git diff --check` clean; independent edge harness (12 checks: injection
+  proof, partially-poisoned backup, wrappers, 0600 perms, consent gate)
+  all passing. No commit — parent reviews and commits.
+
+## Implemented (2026-12-15): Review pass
+
+- Documentation aligned with the settings-restore behavior (CLAUDE.md,
+  docs/PRD.md, docs/LEARNINGS.md, docs/TODO.md, docs/README.md,
+  docs/BUILD_COMPILE.md, PR template, README manual-uninstall wording).
+- Removed `run-source-mac.sh` and `run-source-windows.bat` (GNOME-only tool;
+  placeholders implied unsupported platforms; copies in Pre-Trash).
+- install.sh "To undo" hint now prints the real uninstall path; test added
+  (watched failing first, then green).
+- Test suite: stray-backslash grep warnings fixed; 68 passed, 0 failed.
+- Personal workstation paths scrubbed from AUDIT_REPORT.md and PIPELINE_LOG.md.
+
 ## Planned Features
 
 ### Custom Keybinding Option
@@ -17,4 +56,4 @@ System-level installation via apt for easier distribution on Ubuntu/Debian syste
 
 ## Technical Debt
 
-- Consider removing macOS/Windows placeholder scripts (GNOME-only tool)
+- None currently (macOS/Windows placeholder scripts removed 2026-12-15)

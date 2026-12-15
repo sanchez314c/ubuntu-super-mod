@@ -28,7 +28,7 @@ Or use the convenience entry point:
 
 ## Uninstallation
 
-Restores default GNOME behavior (Super key alone triggers Activities):
+Restores **your original settings** recorded by the first install (not hardcoded defaults):
 
 ```bash
 ./scripts/setup/uninstall.sh
@@ -40,6 +40,13 @@ Or:
 ./run-source-linux.sh --uninstall
 ```
 
+### How restore works
+
+- The **first** backup (`~/.config/ubuntu-super-mod-backup.conf`) is never overwritten: reinstalls keep your true originals.
+- Uninstall restores exactly the backed-up values, verifies they applied, and only then removes the backup. On any failure the backup is kept recoverable and the script exits non-zero.
+- Backups from older versions that recorded this mod's own values (instead of your originals), backups missing keys, unreadable, or malformed backups are never "restored" blindly: uninstall requires explicit consent before falling back to GNOME defaults. Pass `--defaults` (e.g. `./scripts/setup/uninstall.sh --defaults`) or answer the prompt when run in a terminal; without consent, and without a terminal, uninstall refuses and changes nothing.
+- Backup contents are parsed strictly as `key=value` lines, never sourced or evaluated.
+
 ## Manual Commands
 
 If you prefer to run the commands manually:
@@ -50,7 +57,7 @@ gsettings set org.gnome.mutter overlay-key ''
 gsettings set org.gnome.shell.keybindings toggle-overview "['<Ctrl>Super_L']"
 ```
 
-**Uninstall (restore defaults):**
+**Uninstall (resets to GNOME defaults; these manual commands bypass the backup):**
 ```bash
 gsettings set org.gnome.mutter overlay-key 'Super_L'
 gsettings reset org.gnome.shell.keybindings toggle-overview

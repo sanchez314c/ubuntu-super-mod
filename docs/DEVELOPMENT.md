@@ -28,9 +28,7 @@ ubuntu-super-mod/
 │   ├── run-install.sh        # Convenience wrapper
 │   └── run-uninstall.sh      # Convenience wrapper
 ├── run-source-linux.sh       # Root-level entry point
-├── run-source-mac.sh         # macOS placeholder (GNOME only)
-├── run-source-windows.bat    # Windows placeholder (GNOME only)
-├── resources/                # Icons and assets
+├── resources/                # Assets
 ├── tests/                    # Test directory
 └── docs/                     # Documentation (TECHSTACK, FAQ, etc.)
 ```

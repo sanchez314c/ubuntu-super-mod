@@ -3,7 +3,7 @@
 **Project:** Ubuntu Super Key Mod
 **Version:** 1.0.0
 **Author:** Jason Paul Michaels
-**Last Updated:** 2026-05-03
+**Last Updated:** 2026-12-15
 
 ## Problem Statement
 
@@ -18,7 +18,7 @@ A bash CLI utility that:
 1. Disables the Super key overlay trigger (prevents accidental Activities activation)
 2. Rebinds the Activities overview to `Ctrl+Super` (preserves intentional access)
 3. Backs up the user's original settings before modification
-4. Provides a clean uninstall path to restore defaults
+4. Provides a clean uninstall path that restores the user's original settings, falling back to GNOME defaults only with explicit consent when the backup is missing or unusable
 
 ## Target Users
 
@@ -32,7 +32,7 @@ A bash CLI utility that:
 | ID | Requirement | Priority | Status |
 |----|-------------|----------|--------|
 | FR-1 | One-command install (disable Super overlay, bind Ctrl+Super) | Must | Done |
-| FR-2 | One-command uninstall (restore GNOME defaults) | Must | Done |
+| FR-2 | One-command uninstall (restores original settings from backup; GNOME defaults only with consent) | Must | Done |
 | FR-3 | Automatic backup of current settings before modification | Must | Done |
 | FR-4 | Post-install verification output showing applied settings | Must | Done |
 | FR-5 | Post-uninstall verification output showing restored settings | Must | Done |
@@ -72,7 +72,7 @@ run-source-linux.sh  (entry point, GNOME detection, --help/--uninstall flags)
  |
  +---> scripts/setup/install.sh   (backup -> disable overlay -> bind Ctrl+Super -> verify)
  |
- +---> scripts/setup/uninstall.sh (restore overlay -> reset binding -> remove backup -> verify)
+ +---> scripts/setup/uninstall.sh (restore from backup -> consent-gated defaults -> verify -> remove backup)
 ```
 
 **gsettings Keys Modified:**
@@ -87,7 +87,7 @@ run-source-linux.sh  (entry point, GNOME detection, --help/--uninstall flags)
 ## Success Criteria
 
 1. Running `install.sh` disables Super key overlay and binds Ctrl+Super to Activities
-2. Running `uninstall.sh` fully restores GNOME default behavior
+2. Running `uninstall.sh` restores the user's original settings (or GNOME defaults only with explicit consent when they are unknown)
 3. All scripts exit cleanly with appropriate error messages on non-GNOME systems
 4. All scripts pass ShellCheck and bash syntax validation
 5. Changes take effect without requiring logout or restart

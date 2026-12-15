@@ -13,4 +13,4 @@ if [ "$(uname -s)" != "Linux" ]; then
     exit 1
 fi
 
-exec "$SCRIPT_DIR/setup/uninstall.sh"
+exec "$SCRIPT_DIR/setup/uninstall.sh" "$@"

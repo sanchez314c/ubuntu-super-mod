@@ -10,7 +10,9 @@ if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
     echo "Usage: $0 [OPTIONS]"
     echo ""
     echo "Options:"
-    echo "  --uninstall, -u   Restore default GNOME Super key behavior"
+    echo "  --uninstall, -u   Restore your original settings from the backup"
+    echo "                    (GNOME defaults where the backup is missing/unusable)"
+    echo "  --defaults        Confirm default reset without prompting (passed to uninstall)"
     echo "  --help, -h        Show this help message"
     echo ""
     echo "With no options, disables Super key overlay and binds Ctrl+Super to Activities."
@@ -24,7 +26,8 @@ fi
 
 if [ "$1" = "--uninstall" ] || [ "$1" = "-u" ]; then
     echo "Running uninstall..."
-    ./scripts/setup/uninstall.sh
+    shift
+    ./scripts/setup/uninstall.sh "$@"
 else
     echo "Running install..."
     ./scripts/setup/install.sh

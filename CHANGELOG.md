@@ -7,6 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (2026-12-15 - Review pass)
+- Removed the macOS/Windows placeholder runners: this is a GNOME-only tool,
+  so launchers for other platforms could never work and implied support
+  (tests and CI no longer reference them)
+- Documentation aligned with the settings-restore behavior: CLAUDE.md,
+  docs/PRD.md, docs/LEARNINGS.md, docs/TODO.md, docs/README.md,
+  docs/BUILD_COMPILE.md, the PR template, and the README manual-uninstall note
+- install.sh prints the real uninstall script path in its "To undo" hint
+- Test suite cleanup: fixed stray-backslash grep warnings (removed the
+  placeholder-runner checks, added a test for the undo-path hint; 68 tests)
+- Removed personal workstation paths from the historical audit/pipeline logs
+- CI workflow: explicit read-only `contents` permission for the workflow token
+- Removed em dashes from README and docs prose (house writing style)
+
+### Fixed (2026-12-13 - Settings Restore Fidelity)
+- CRITICAL: uninstall.sh no longer ignores the backup: it now restores the
+  original per-user `overlay-key` and `toggle-overview` values recorded by
+  install, instead of silently hardcoding GNOME defaults
+- CRITICAL: install.sh no longer overwrites the backup on reinstall (the
+  first backup is preserved byte-for-byte, so originals survive reinstalls)
+- install/uninstall verify that setters actually applied and exit non-zero
+  with a clear failure message when they did not
+- Backup file is deleted only after a verified successful restore; any
+  failure keeps it recoverable
+- Safe disposition of legacy/partial/malformed/missing backups: poisoned
+  legacy backups (containing the mod's own values from pre-fix reinstalls)
+  are detected and never "restored"; unknown originals require explicit
+  consent (`--defaults` flag or interactive y/N); prefs are never clobbered
+  silently
+- Backup writes are atomic (tmp + mv) with 0600 permissions
+
+### Added (2026-12-13 - Settings Restore Fidelity)
+- `--defaults` flag on uninstall.sh to explicitly reset unknown originals to
+  GNOME defaults; forwarded by `run-uninstall.sh` and `run-source-linux.sh`
+- GSettings integration tests using isolated temporary schemas and the
+  keyfile backend (real desktop settings are never touched); suite is now
+  74 tests covering faithful restore, first-backup-wins, failure paths,
+  poisoned/CRLF/typed-GVariant backups, and a no-eval injection proof
+- CI installs glib tools so the integration tests run on GitHub runners
+
 ### Planned
 - Custom keybinding configuration
 - GUI settings panel

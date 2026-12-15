@@ -9,11 +9,11 @@
 
 ## Known Limitations
 
-- `run-source-mac.sh` and `run-source-windows.bat` are platform placeholders (this is a GNOME-only tool)
-- Backup values are not restored from the backup file during uninstall; GNOME defaults are always used instead
+- Ubuntu/GNOME only (by design; see the non-goals in `docs/PRD.md`)
 
 ## Completed
 
+- [x] Faithful settings restore (first-backup-wins, verified restore, consent-gated defaults)
 - [x] ShellCheck validation passes on all scripts (zero warnings)
 - [x] `set -eo pipefail` on all shell scripts
 - [x] gsettings command detection on entry point scripts

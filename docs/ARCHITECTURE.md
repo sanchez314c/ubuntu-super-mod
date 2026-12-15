@@ -8,14 +8,15 @@ Ubuntu Super Key Mod is a simple bash utility with two scripts that modify GNOME
 User runs install.sh
         |
         v
+Backup current settings to ~/.config/ubuntu-super-mod-backup.conf
+(first backup wins; reinstalls keep the existing backup)
+        |
+        v
 gsettings set org.gnome.mutter overlay-key ''
 gsettings set org.gnome.shell.keybindings toggle-overview "['<Ctrl>Super_L']"
         |
         v
-Backup saved to ~/.config/ubuntu-super-mod-backup.conf
-        |
-        v
-Done (no running process)
+Settings verified; done (no running process)
 ```
 
 ## Components
@@ -29,10 +30,10 @@ Done (no running process)
 
 ### scripts/setup/uninstall.sh
 
-1. Checks for backup file at `~/.config/ubuntu-super-mod-backup.conf`
-2. Restores `overlay-key` to `Super_L` (GNOME default)
-3. Resets `toggle-overview` to GNOME default
-4. Removes backup file
+1. Parses the backup at `~/.config/ubuntu-super-mod-backup.conf` strictly as `key=value` lines; its contents are never sourced or evaluated
+2. Restores `overlay-key` and `toggle-overview` to the exact values recorded in the backup (values matching this mod's own settings, found in legacy backups, are never "restored")
+3. Resets keys the backup cannot confirm to GNOME defaults, but only with explicit consent: a `y/N` prompt on a terminal, or `--defaults` when run non-interactively; without consent it aborts and changes nothing
+4. Verifies the applied settings, then removes the backup. On any failure the backup is kept (recoverable) and the exit code is non-zero
 
 ### Convenience Wrappers
 
@@ -47,6 +48,9 @@ install.sh --> gsettings (dconf) --> GNOME Mutter/Shell
                   |
                   v
           ~/.config/ubuntu-super-mod-backup.conf (backup)
+
+uninstall.sh --> parse backup (strict key=value lines)
+             --> gsettings set/reset (consent-gated) --> verify --> remove backup
 ```
 
 ## Dependencies

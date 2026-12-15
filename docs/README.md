@@ -23,7 +23,7 @@ For the full documentation index, see [DOCUMENTATION_INDEX.md](DOCUMENTATION_IND
 # Install (disable Super key, enable Ctrl+Super)
 ./scripts/setup/install.sh
 
-# Uninstall (restore defaults)
+# Uninstall (restores your original settings)
 ./scripts/setup/uninstall.sh
 ```
 

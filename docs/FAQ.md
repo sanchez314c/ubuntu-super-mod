@@ -12,7 +12,7 @@ Usually no. The gsettings changes take effect immediately. If they don't, restar
 
 ### Can I undo this?
 
-Yes. Run `./scripts/setup/uninstall.sh` to restore the default GNOME behavior. The install script saves a backup of your original settings.
+Yes. Run `./scripts/setup/uninstall.sh` to restore **your original settings**: the values the first install recorded in `~/.config/ubuntu-super-mod-backup.conf` (reinstalls never overwrite that first backup). The script verifies the restore and removes the backup only afterwards.
 
 ### Does this work on Wayland?
 
@@ -39,7 +39,7 @@ You're not running GNOME desktop. This tool only works with GNOME Shell and Mutt
 
 ### The uninstall script says "No backup found"
 
-The install script saves a backup to `~/.config/ubuntu-super-mod-backup.conf`. If that file was deleted, the uninstall script will still restore GNOME defaults. You won't lose anything.
+The install script saves a backup to `~/.config/ubuntu-super-mod-backup.conf`. If that file is missing, unreadable, or does not record both settings, your originals are unknown. Uninstall resets those keys to GNOME defaults **only with your explicit consent**: answer the `y/N` prompt when run in a terminal, or pass `--defaults` (for example `./scripts/setup/uninstall.sh --defaults`). Without consent, and without a terminal, it refuses and changes nothing.
 
 ### Can I use a different keybinding instead of Ctrl+Super?
 

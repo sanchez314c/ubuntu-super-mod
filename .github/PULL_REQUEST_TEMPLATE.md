@@ -19,7 +19,7 @@ Brief description of what this PR does.
 - [ ] Tested on Ubuntu/GNOME (specify version)
 - [ ] Scripts pass `shellcheck`
 - [ ] Install works: `./scripts/run-install.sh`
-- [ ] Uninstall restores defaults: `./scripts/run-uninstall.sh`
+- [ ] Uninstall restores original settings: `./scripts/run-uninstall.sh`
 - [ ] `gsettings get` shows expected values after install
 
 ## Checklist

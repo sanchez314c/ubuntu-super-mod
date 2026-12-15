@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # or
 ./scripts/run-install.sh
 
-# Uninstallation (restore defaults)
+# Uninstallation (restores your original settings from the backup)
 ./scripts/setup/uninstall.sh
 # or
 ./scripts/run-uninstall.sh
@@ -28,7 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | Directory/File | Purpose |
 |----------------|---------|
 | `scripts/setup/install.sh` | Backs up settings, disables Super overlay, binds Ctrl+Super |
-| `scripts/setup/uninstall.sh` | Restores default GNOME Super key behavior |
+| `scripts/setup/uninstall.sh` | Restores the backed-up original settings (GNOME defaults only with consent) |
 | `scripts/run-install.sh` | Convenience wrapper with GNOME detection |
 | `scripts/run-uninstall.sh` | Convenience wrapper for uninstall |
 | `docs/` | User documentation and tech stack |
@@ -36,15 +36,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### How It Works
 
 **Install:**
-1. Backs up current settings to `~/.config/ubuntu-super-mod-backup.conf`
+1. Backs up current settings to `~/.config/ubuntu-super-mod-backup.conf` (first install only; reinstalls keep the existing first backup)
 2. Disables Super key overlay: `gsettings set org.gnome.mutter overlay-key ''`
 3. Binds Ctrl+Super to Activities: `gsettings set org.gnome.shell.keybindings toggle-overview "['<Ctrl>Super_L']"`
-4. Verifies settings applied
+4. Verifies settings applied; exits non-zero if they did not
 
 **Uninstall:**
-1. Restores Super key overlay: `gsettings set org.gnome.mutter overlay-key 'Super_L'`
-2. Resets toggle-overview to default: `gsettings reset org.gnome.shell.keybindings toggle-overview`
-3. Removes backup file
+1. Parses the backup strictly as `key=value` lines (never sourced or evaluated)
+2. Restores the exact backed-up values; keys the backup cannot confirm reset to GNOME defaults only with explicit consent (`--defaults` or a `y/N` terminal prompt)
+3. Verifies the applied settings, then removes the backup. On any failure the backup is kept and the script exits non-zero
 
 ### Key gsettings Paths
 
