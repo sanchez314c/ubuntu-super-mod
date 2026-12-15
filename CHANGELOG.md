@@ -20,6 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed personal workstation paths from the historical audit/pipeline logs
 - CI workflow: explicit read-only `contents` permission for the workflow token
 - Removed em dashes from README and docs prose (house writing style)
+- Agent instructions: CLAUDE.md converted to AGENTS.md and removed; the
+  AGENTS.md stub now carries the full project guidance (tests and docs index
+  updated)
+- Archive audit: rebuilt the 2026-02-07 snapshot without .git/ and the nested
+  archive folder, dropped a duplicate 2026-03-14 archive that had archived the
+  archive folder itself, converted the 2026-03-14 tar to zip, folded loose
+  files away, and standardized archive/ to timestamp-named zips only
+  (YYYYMMDD_HHMMSS.zip; no labels, tar, loose files, README or .gitignore)
+- AUDIT_REPORT.md credits Jason Paul Michaels as auditor
 
 ### Fixed (2026-12-13 - Settings Restore Fidelity)
 - CRITICAL: uninstall.sh no longer ignores the backup: it now restores the

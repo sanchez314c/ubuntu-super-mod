@@ -32,8 +32,7 @@
 | [CODE_OF_CONDUCT](../CODE_OF_CONDUCT.md) | Community standards |
 | [SECURITY](../SECURITY.md) | Security policy |
 | [LICENSE](../LICENSE) | MIT License |
-| [CLAUDE.md](../CLAUDE.md) | AI agent project context |
-| [AGENTS.md](../AGENTS.md) | Agent configuration reference |
+| [AGENTS.md](../AGENTS.md) | Project guidance for coding agents |
 | [VERSION_MAP](../VERSION_MAP.md) | Version tracking |
 | [AUDIT_REPORT](../AUDIT_REPORT.md) | Forensic audit results |
 

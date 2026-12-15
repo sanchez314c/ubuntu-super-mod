@@ -42,6 +42,16 @@ Discussion → decision → implementation:
   (watched failing first, then green).
 - Test suite: stray-backslash grep warnings fixed; 68 passed, 0 failed.
 - Personal workstation paths scrubbed from AUDIT_REPORT.md and PIPELINE_LOG.md.
+- CLAUDE.md converted to AGENTS.md and removed (BASE-08); tests and docs
+  index updated.
+- Archive audit (BASE-10): 2026-02-07 zip rebuilt without .git/ and nested
+  archive; duplicate 2026-03-14 archive (contained archive/) dropped to
+  Pre-Trash; 2026-03-14 tar converted to zip (hash-verified); loose .md files
+  folded away (identical to copies inside 20260207 zip); archive/ holds only
+  timestamp-named zips (YYYYMMDD_HHMMSS.zip).
+- AUDIT_REPORT.md auditor line credits Jason Paul Michaels.
+- No screenshot kept: CLI-only tool, visual-app screenshot rule (UI-03) not
+  applicable.
 
 ## Planned Features
 

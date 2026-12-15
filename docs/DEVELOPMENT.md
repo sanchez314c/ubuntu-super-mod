@@ -28,7 +28,6 @@ ubuntu-super-mod/
 │   ├── run-install.sh        # Convenience wrapper
 │   └── run-uninstall.sh      # Convenience wrapper
 ├── run-source-linux.sh       # Root-level entry point
-├── resources/                # Assets
 ├── tests/                    # Test directory
 └── docs/                     # Documentation (TECHSTACK, FAQ, etc.)
 ```

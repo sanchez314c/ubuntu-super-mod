@@ -60,7 +60,7 @@ required_files=(
     "scripts/run-uninstall.sh"
     "run-source-linux.sh"
     "README.md"
-    "CLAUDE.md"
+    "AGENTS.md"
     "LICENSE"
     "CHANGELOG.md"
     "CONTRIBUTING.md"
