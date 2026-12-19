@@ -35,3 +35,7 @@ coverage/
 # Archive & Legacy
 archive/
 legacy/
+!.env.example
+node_modules/
+.venv/
+venv/
