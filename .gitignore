@@ -39,3 +39,9 @@ legacy/
 node_modules/
 .venv/
 venv/
+
+# Local archives, state, and secrets
+*.backup.*
+*.db-wal
+*.db-shm
+*.sqlite3-journal
